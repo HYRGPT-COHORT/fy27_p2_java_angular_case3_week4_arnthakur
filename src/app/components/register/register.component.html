@@ -1,0 +1,57 @@
+<div class="auth-wrap">
+  <aside class="brand">
+    <span class="logo">🐝 <b>BugHive</b></span>
+    <h1>Issue Tracking<br>System</h1>
+    <p>Create an account and choose how you'll work.</p>
+  </aside>
+
+  <section class="panel">
+    <h2>Create your account</h2>
+    <p class="sub">Sign up and choose your role</p>
+
+    <form [formGroup]="form" (ngSubmit)="onRegister()">
+      <label>Full name
+        <input type="text" formControlName="name" placeholder="Antonia Christie" />
+        <small class="fe" *ngIf="invalid('name')">Enter your name (min 2 characters).</small>
+      </label>
+      <label>Email
+        <input type="email" formControlName="email" placeholder="you@company.com" />
+        <small class="fe" *ngIf="invalid('email')">Enter a valid email.</small>
+      </label>
+      <label>Password
+        <input type="password" formControlName="password" placeholder="••••••••" />
+        <small class="fe" *ngIf="invalid('password')">Min 6 characters.</small>
+      </label>
+      <label>Confirm password
+        <input type="password" formControlName="confirm" placeholder="••••••••" />
+      </label>
+
+      <label>Profile picture URL <span class="opt">(optional)</span>
+        <input type="url" formControlName="profilePicture" placeholder="https://example.com/me.jpg" />
+        <small class="fe" *ngIf="invalid('profilePicture')">Must start with http:// or https://</small>
+      </label>
+
+      <div class="preview" *ngIf="form.get('profilePicture')?.value && form.get('profilePicture')?.valid">
+        <img [src]="form.get('profilePicture')?.value" alt="preview" class="preview__img" />
+        <span>Avatar preview</span>
+      </div>
+
+      <label>I am signing up as
+        <select formControlName="role">
+          <option value="OWNER">Project Owner</option>
+          <option value="ASSIGNEE">Assignee</option>
+        </select>
+      </label>
+
+      <p class="err" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button class="primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Creating…' : 'Sign Up' }}
+      </button>
+    </form>
+
+    <p class="switch">Already registered?
+      <a routerLink="/login">Log in</a>
+    </p>
+  </section>
+</div>

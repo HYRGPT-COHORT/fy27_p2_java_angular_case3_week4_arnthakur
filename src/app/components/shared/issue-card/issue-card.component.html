@@ -1,0 +1,17 @@
+<article class="card" (click)="edit.emit(issue.id)">
+  <div class="ctop">
+    <span class="cid">Id: {{ issue.id }}</span>
+    <span class="cdate">{{ issue.createdOn | date:'dd-MM-yyyy' }}</span>
+    <button *ngIf="canRemove" class="del"
+            (click)="$event.stopPropagation(); remove.emit(issue.id)"
+            title="Delete issue">✕</button>
+  </div>
+  <h4 class="ctitle">{{ issue.summary }}</h4>
+  <p class="cdesc">{{ issue.description }}</p>
+  <div class="cbot">
+    <span class="who">
+      <span class="mini">{{ assigneeInitials }}</span>{{ assigneeName }}
+    </span>
+    <span class="prio" [ngClass]="prioClass(issue.priority)">{{ issue.priority }}</span>
+  </div>
+</article>

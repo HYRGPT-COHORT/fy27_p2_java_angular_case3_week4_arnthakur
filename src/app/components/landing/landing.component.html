@@ -1,0 +1,43 @@
+<div class="landing">
+  <header class="nav">
+    <span class="logo">🐝 <b>BugHive</b> · Issue Tracking System</span>
+    <nav>
+      <a (click)="goLogin()">Log in</a>
+      <button class="ghost" (click)="goSignup()">Sign up</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Track, assign and resolve<br><span>every issue in one place</span></h1>
+      <p>A lightweight issue tracker for teams — organized boards, role-based dashboards,
+         and everything your sprint needs from bug to done.</p>
+      <div class="cta">
+        <button class="primary" (click)="goSignup()">Get started free</button>
+        <button class="outline" (click)="goLogin()">I already have an account</button>
+      </div>
+      <span class="note">Sign up as an Owner or an Assignee — you choose your role.</span>
+    </div>
+    <div class="hero-card">
+      <div class="col"><span class="tag todo">TO DO</span><div class="mini"></div><div class="mini"></div></div>
+      <div class="col"><span class="tag dev">DEVELOPMENT</span><div class="mini"></div></div>
+      <div class="col"><span class="tag test">TESTING</span></div>
+      <div class="col"><span class="tag done">COMPLETED</span><div class="mini"></div></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <article *ngFor="let f of features" class="feature">
+      <span class="fi">{{ f.icon }}</span>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.text }}</p>
+    </article>
+  </section>
+
+  <section class="band">
+    <h2>Ready to get organized?</h2>
+    <button class="primary" (click)="goSignup()">Create your account</button>
+  </section>
+
+  <footer class="foot">© 2026 BugHive · Issue Tracking System</footer>
+</div>

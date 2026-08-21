@@ -1,0 +1,68 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="issue-detail-form">
+  <h2>Edit Issue #{{ issueId }}</h2>
+
+  <!-- OWNER edits everything EXCEPT status -->
+  <ng-container *ngIf="auth.isOwner()">
+    <mat-form-field appearance="outline">
+      <mat-label>Summary</mat-label>
+      <input matInput formControlName="summary">
+      <mat-error *ngIf="form.get('summary')?.hasError('required')">Summary is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Priority</mat-label>
+      <mat-select formControlName="priority">
+        <mat-option *ngFor="let p of priorities" [value]="p">{{ p }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option *ngFor="let t of types" [value]="t">{{ t }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Assign to</mat-label>
+      <mat-select formControlName="assignee">
+        <mat-option *ngFor="let u of assignees" [value]="u.id">{{ u.name }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Sprint</mat-label>
+      <input matInput formControlName="sprint">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Story Points</mat-label>
+      <input matInput type="number" formControlName="storyPoint">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tags</mat-label>
+      <input matInput formControlName="tags">
+    </mat-form-field>
+  </ng-container>
+
+  <!-- ASSIGNEE sees read-only summary + editable STATUS only (Requirement 2) -->
+  <ng-container *ngIf="auth.isAssignee()">
+    <p class="readonly-summary"><strong>Summary:</strong> {{ form.get('summary')?.value }}</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label class="status">Status</mat-label>
+      <mat-select formControlName="status" class="statusSelect">
+        <mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </ng-container>
+
+  <button mat-raised-button color="primary" type="submit">Save</button>
+</form>
+

@@ -1,0 +1,70 @@
+<section class="assignee">
+  <!-- ===== Sidebar ===== -->
+  <aside class="assignee__sidebar">
+    <div class="profile">
+      <img *ngIf="auth.photoUrl()" class="profile__photo" [src]="auth.photoUrl()" [alt]="displayName">
+      <div *ngIf="!auth.photoUrl()" class="profile__initials">{{ initials }}</div>
+      <p class="profile__name">{{ displayName }}</p>
+      <p class="profile__email">{{ displayEmail }}</p>
+    </div>
+    <div class="profile__count">
+      <span class="profile__count-num">{{ issues.length }}</span>
+      <span class="profile__count-lbl">Issues Assigned</span>
+    </div>
+    <button type="button" class="logout-btn" (click)="logout()">⏻ Logout</button>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <div class="assignee__main">
+    <!-- Header: search left, app name right -->
+    <header class="topbar">
+      <div class="search">
+        <input
+          type="text"
+          class="search__input"
+          placeholder="Search issue by summary or description"
+          [(ngModel)]="search">
+        <span class="search__icon">⌕</span>
+      </div>
+      <span class="topbar__title">Issue Tracking System</span>
+    </header>
+
+    <p *ngIf="invalidRegex" class="regex-warn">
+      Invalid search pattern — showing all issues.
+    </p>
+
+    <!-- Board -->
+    <div class="board">
+      <div class="column" *ngFor="let col of columns">
+        <div class="column__head">
+          <span class="column__title">{{ col.icon }} {{ col.label }}</span>
+          <span class="column__count">{{ issuesFor(col.key).length }}</span>
+        </div>
+
+        <article
+          class="card"
+          *ngFor="let issue of issuesFor(col.key)"
+          (click)="editIssue(issue.id)">
+          <div class="card__top">
+            <span class="card__id">Id: {{ issue.id }}</span>
+            <span class="card__date">{{ issue.createdOn | date:'dd-MM-yyyy' }}</span>
+          </div>
+          <h4 class="card__summary">{{ issue.summary }}</h4>
+          <p class="card__desc">{{ issue.description }}</p>
+          <div class="card__foot">
+            <span class="pill" [ngClass]="'pill--' + issue.priority.toLowerCase()">
+              {{ issue.priority }}
+            </span>
+          </div>
+          <div class="card__assignee">
+            <img *ngIf="auth.photoUrl()" class="card__avatar" [src]="auth.photoUrl()" [alt]="displayName">
+            <span *ngIf="!auth.photoUrl()" class="card__avatar card__avatar--txt">{{ initials }}</span>
+            <span class="card__assignee-name">{{ displayName }}</span>
+          </div>
+        </article>
+
+        <p class="column__empty" *ngIf="issuesFor(col.key).length === 0">No issues</p>
+      </div>
+    </div>
+  </div>
+</section>

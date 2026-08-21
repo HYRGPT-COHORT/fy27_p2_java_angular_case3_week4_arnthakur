@@ -1,0 +1,43 @@
+<div class="auth-wrap">
+  <aside class="brand">
+    <span class="logo">🐝 <b>BugHive</b></span>
+    <h1>Issue Tracking<br>System</h1>
+    <p>Log in and pick the role you're signing in as.</p>
+  </aside>
+
+  <section class="panel">
+    <h2>Welcome back</h2>
+    <p class="sub">Log in to your account</p>
+
+    <form #f="ngForm" (ngSubmit)="onLogin()">
+      <label>Email
+        <input type="email" name="email" [(ngModel)]="email" required email
+               #em="ngModel" placeholder="you@company.com" />
+        <small class="fe" *ngIf="em.invalid && em.touched">Enter a valid email.</small>
+      </label>
+
+      <label>Password
+        <input type="password" name="password" [(ngModel)]="password" required
+               #pw="ngModel" placeholder="••••••••" />
+        <small class="fe" *ngIf="pw.invalid && pw.touched">Password is required.</small>
+      </label>
+
+      <label>I am logging in as
+        <select name="role" [(ngModel)]="role">
+          <option value="OWNER">Project Owner</option>
+          <option value="ASSIGNEE">Assignee</option>
+        </select>
+      </label>
+
+      <p class="err" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button class="primary" type="submit" [disabled]="loading || f.invalid">
+        {{ loading ? 'Logging in…' : 'Log In' }}
+      </button>
+    </form>
+
+    <p class="switch">New here?
+      <a routerLink="/register">Create an account</a>
+    </p>
+  </section>
+</div>

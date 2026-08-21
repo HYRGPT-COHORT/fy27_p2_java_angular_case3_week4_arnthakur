@@ -1,0 +1,87 @@
+<div class="shell">
+  <aside class="side">
+    <div class="profile">
+      <img *ngIf="photo()" [src]="photo()" class="avatar" alt="profile" />
+      <div *ngIf="!photo()" class="avatar fallback">{{ initials() }}</div>
+      <h3>{{ name() }}</h3>
+      <a class="mail" [href]="'mailto:' + email()">{{ email() }}</a>
+      <div class="stats">
+        <div><b>{{ projects.length }}</b><span>Projects</span></div>
+        <div><b>{{ ownerIssueCount }}</b><span>Issues</span></div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a (click)="go('/project-owner-dashboard')" class="active">Project Dashboard</a>
+      <a (click)="go('/create-issue')">Create Issue</a>
+      <a (click)="go('/create-project')">Create Project</a>
+    </nav>
+
+    <button class="logout" (click)="logout()">⎋ Logout</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <input class="search" [(ngModel)]="search"
+             placeholder="Search issue by summary or description" />
+      <span class="app">Issue Tracking System</span>
+    </header>
+
+    <div *ngIf="!loading && projects.length === 0" class="empty">
+      <p>No projects Available</p>
+      <a (click)="go('/create-project')" class="link">＋ Create Project</a>
+    </div>
+
+    <section *ngIf="projects.length > 0" class="board">
+      <div class="controls">
+        <label>Project
+          <select [(ngModel)]="selected" (ngModelChange)="onProjectChange()">
+            <option *ngFor="let p of projects" [ngValue]="p">{{ p.projectName }}</option>
+          </select>
+        </label>
+        <div class="meta" *ngIf="selected">
+          <span>Owner: <b>{{ name() }}</b></span>
+          <span>Start: <b>{{ fmt(selected.startDate ?? undefined) }}</b></span>
+          <span>End: <b>{{ fmt(selected.endDate ?? undefined) }}</b></span>
+        </div>
+        <label>Assignee
+          <select [(ngModel)]="filterAssignee">
+            <option value="">All</option>
+            <option *ngFor="let a of assigneeNames" [value]="a">{{ a }}</option>
+          </select>
+        </label>
+        <label>Priority
+          <select [(ngModel)]="filterPriority">
+            <option value="">All</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+            <option value="CRITICAL">Critcal</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="cols">
+        <div class="col" *ngFor="let c of columns">
+          <div class="col-head">{{ c.label }} <span class="badge">{{ count(c) }}</span></div>
+          <div class="card" *ngFor="let i of issuesFor(c)" (click)="go('/issue-detail/' + i.id)">
+            <div class="card-top">
+              <span class="id">Id: {{ i.id }}</span>
+              <span class="date">{{ fmt(i.createdOn ?? undefined) }}</span>
+            </div>
+            <h4>{{ i.summary }}</h4>
+            <p>{{ i.description }}</p>
+            <div class="card-foot">
+              <span class="who">
+                <img *ngIf="assigneePhoto(i)" [src]="assigneePhoto(i)" class="mini" alt="" />
+                {{ assigneeName(i) }}
+              </span>
+              <span class="prio" [ngClass]="i.priority?.toLowerCase()">{{ i.priority }}</span>
+            </div>
+          </div>
+          <p class="none" *ngIf="count(c) === 0">No issues</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
